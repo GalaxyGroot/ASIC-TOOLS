@@ -1,0 +1,5 @@
+* schematic of the inverter
+.subckt inv in out Vdd GND
+M1 out in GND GND nfet w=4u l=2u
+M2 out in Vdd Vdd pfet w=8u l=2u
+.ends

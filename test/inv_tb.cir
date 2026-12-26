@@ -1,0 +1,11 @@
+* Inverter test: the layout's netlist plus models, supply and input
+.include inv_flat.spice
+.model nfet nmos (level=1 vto=0.8 kp=50u lambda=0.02 tox=20n)
+.model pfet pmos (level=1 vto=-0.9 kp=18u lambda=0.03 tox=20n)
+Vdd Vdd 0 5
+Vin in 0 PULSE(0 5 2n 0.2n 0.2n 8n 20n)
+Cload out 0 50f
+.tran 0.05n 40n
+.meas tran low find v(out) at=8n
+.meas tran high find v(out) at=18n
+.end
