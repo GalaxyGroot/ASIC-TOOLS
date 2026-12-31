@@ -62,10 +62,10 @@ ARG IVERILOG
 ARG NGSPICE
 ARG IRSIM
 ARG NETGEN
-# g++, make and perl: Verilator and its simulations; tk: Netgen's library is linked to it
+# g++, make, perl, zlib and lz4 (FST traces): Verilator and its simulations; tk: Netgen's library is linked to it
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-      g++ make perl python3-minimal zlib1g-dev libfl2 libreadline8t64 libfftw3-double3 libgomp1 \
-      tcl tk libx11-6 libxt6t64 && rm -rf /var/lib/apt/lists/*
+      g++ make perl python3-minimal zlib1g-dev liblz4-dev libfl2 libreadline8t64 \
+      libfftw3-double3 libgomp1 tcl tk libx11-6 libxt6t64 && rm -rf /var/lib/apt/lists/*
 COPY --from=verilator /opt /opt
 COPY --from=iverilog /opt /opt
 COPY --from=ngspice /opt /opt

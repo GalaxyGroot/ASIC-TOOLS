@@ -7,6 +7,9 @@ check() { # name, expected text, file
 verilator --binary --timing -Wno-fatal --top-module counter_test $T/counter.v >v.log 2>&1
 ./obj_dir/Vcounter_test >>v.log 2>&1
 check "verilator: counter" "COUNTER OK" v.log
+verilator --binary --timing --trace-fst --Mdir fst --top-module trace_test $T/trace.v >f.log 2>&1
+./fst/Vtrace_test >>f.log 2>&1; [ -s trace.fst ] && echo "TRACE OK" >>f.log
+check "verilator: FST trace" "TRACE OK" f.log
 iverilog -g2012 -o c.vvp $T/counter.v >i.log 2>&1; vvp c.vvp >>i.log 2>&1
 check "iverilog: counter" "COUNTER OK" i.log
 cp $T/inv_tb.cir $T/inv_flat.spice .; ngspice -b inv_tb.cir >n.log 2>&1
